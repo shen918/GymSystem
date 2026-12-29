@@ -1,0 +1,7 @@
+fastapi==0.115.12
+uvicorn==0.34.2
+pydantic==2.14.4
+starlette==0.46.2
+# PyMySQL 在 TLS 连接下完成 caching_sha2_password 认证时需要 cryptography
+PyMySQL==1.1.2
+cryptography>=42

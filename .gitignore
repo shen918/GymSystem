@@ -1,0 +1,17 @@
+data/
+testdata/
+__pycache__/
+*.pyc
+*.log
+node_modules/
+python/
+vendor/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# 含数据库密码的本地部署脚本，仅本机使用
+deploy/导入到TiDB.bat
+deploy/*.local.*
+
