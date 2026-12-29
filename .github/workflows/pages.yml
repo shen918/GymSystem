@@ -23,6 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+        with:
+          # 仓库尚未开启 Pages 时由 Token 自动启用（Source 即 GitHub Actions）
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
