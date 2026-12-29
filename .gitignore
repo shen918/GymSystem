@@ -6,6 +6,8 @@ __pycache__/
 node_modules/
 python/
 vendor/
+.venv/
+.fastapicloud/
 .env
 .env.*
 !.env.example
