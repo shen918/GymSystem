@@ -22,12 +22,17 @@ function Brand() { return React.createElement("div", { className: "brand" },
         React.createElement("g", { stroke: "currentColor", strokeWidth: "3.6", strokeLinecap: "round" },
             React.createElement("path", { d: "M2 16h34M5 10v12M10 5v22M28 5v22M33 10v12" }))),
     "\u5065\u8EAB\u4FF1\u4E50\u90E8\u7BA1\u7406\u7CFB\u7EDF"); }
+function Cell({ value }) {
+    const tones = { '已预约': 'positive', '已完成': 'positive', '正常': 'positive', '已开课': 'positive', '已取消': 'negative', '缺席': 'negative', '停用': 'negative', '已撤下': 'muted', '已满': 'warning' };
+    const tone = typeof value === 'string' ? tones[value] : '';
+    return React.createElement("td", null, tone ? React.createElement("span", { className: 'status ' + tone }, value) : value ?? '—');
+}
 function Table({ cols, rows, empty = '暂无记录' }) {
     return React.createElement("div", { className: "table" },
         React.createElement("table", null,
             React.createElement("thead", null,
                 React.createElement("tr", null, cols.split('|').map((x, i) => React.createElement("th", { key: i }, x)))),
-            React.createElement("tbody", null, rows.length ? rows.map((r, i) => React.createElement("tr", { key: i }, r.map((v, k) => React.createElement("td", { key: k }, v ?? '—')))) : React.createElement("tr", null,
+            React.createElement("tbody", null, rows.length ? rows.map((r, i) => React.createElement("tr", { key: i }, r.map((v, k) => React.createElement(Cell, { key: k, value: v })))) : React.createElement("tr", null,
                 React.createElement("td", { colSpan: "20", className: "blank" }, empty)))));
 }
 function Stats({ items }) { return React.createElement("div", { className: "stats" }, items.map(([t, x]) => React.createElement("div", { key: t },

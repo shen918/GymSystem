@@ -3,6 +3,11 @@
 面向本机 `C:\Users\20117\Desktop\软件设计\GymSystem`，浏览器统一用 Microsoft Edge。
 目标地址：前端 `https://<你的GitHub用户名>.github.io/GymSystem/`，后端 `https://<app名>.fastapicloud.dev`。
 
+> **当前部署状态（2026-12-29 已完成）**
+> 前端 `https://shen918.github.io/GymSystem/`，后端 `https://gym-system-api.fastapicloud.dev`（App ID `20b77dee-7ab7-47cb-be6a-0942f8c9d9cc`，已与本地目录绑定，9 个环境变量已写入）。
+> 已验证：`/openapi.json` 200、`admin` 登录返回“管理员”、`/api/state` 返回 5 个账号 / 41 个课次 / 1 条预约，跨域预检 `Access-Control-Allow-Credentials: true`，Cookie 为 `SameSite=None; Secure`。
+> 以后改了代码只需在项目目录执行一次 `fastapi deploy`（CLI 已装在 `C:\Users\20117\.local\bin`）。
+
 ## 0　现状与本次改动
 
 | 项 | 状态 |
